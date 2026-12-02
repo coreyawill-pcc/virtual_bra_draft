@@ -1,21 +1,20 @@
 # The Virtual Sports Bra
 
-An interactive 3D museum of The Sports Bra (Portland, OR): a photogrammetry scan of the bar with scanned memorabilia placed inside. Drag to look around; tap a pink marker to open an exhibit.
+An interactive 3D model of The Sports Bra (Portland, OR), inside and out. Drag to look around; scroll to zoom.
 
 Built for GEO 254 Drone Modeling II by Corey Williams.
 
 ## How it was made
-- Room: Insta360 360° capture → Agisoft Metashape (spherical cameras) → textured mesh
-- Artifacts: individual photogrammetry scans
+- Room: iPhone LiDAR scan, merged with a separate jersey scan (aligned with point-cloud registration)
+- Artifacts: individual photogrammetry scans, placed by hand in Blender
 - Assembly: Blender → GLB
 - Viewer: three.js (loaded from jsDelivr)
 
 ## Files
-- `index.html`: the viewer, with exhibit labels in the `exhibit-data` block
-- `models/interior.glb`: the room
-- `models/artifacts.glb`: the placed artifacts (object names match each exhibit's `node`)
-- `thumbs/`: placard photos
+- `index.html`: the viewer
+- `models/room.glb`: the room (iPhone LiDAR scan, with a higher-detail jersey scan merged in)
+- `models/exterior.glb`: the storefront and sidewalk, aligned to the room's front wall
+- `models/artifacts.glb`: individually scanned memorabilia placed in the room
 
-To update the scan, export new GLBs from Blender with the same object names and replace the files in `models/`.
+To update the scan, export new GLBs from Blender and replace the files in `models/`. Objects whose names start with `Hanging_` are drawn double-sided.
 
-Exhibit labels are drafts; confirm details with Sports Bra staff before sharing widely.

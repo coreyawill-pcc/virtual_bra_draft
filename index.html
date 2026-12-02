@@ -188,7 +188,7 @@ button{font:inherit;color:inherit}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="lbl">Place markers</span></button>
     <button class="tool" id="btn-copy" title="Copy the exhibit table as JSON">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="lbl">Copy exhibit data</span></button>
-    <label class="tool" title="Scan brightness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Brightness</span><input type="range" id="bright" min="0.6" max="2.4" step="0.05" value="1.4" aria-label="Scan brightness" style="width:84px;accent-color:#E96179"></label>
+    <label class="tool" title="Scan brightness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Brightness</span><input type="range" id="bright" min="0.6" max="2.4" step="0.05" value="1.0" aria-label="Scan brightness" style="width:84px;accent-color:#E96179"></label>
     <input type="file" id="file-scan" accept=".glb" hidden>
   </div>
 </header>
@@ -196,9 +196,9 @@ button{font:inherit;color:inherit}
 <main class="stage" id="stage">
   <canvas id="scene" aria-label="3D model of the bar. Drag to look around; use the exhibit list to visit each item."></canvas>
   <div class="loading" id="loading">Loading the scan…</div>
-  <div class="hint" id="hint" hidden>Drag to look around · tap a <b>pink marker</b> to open an exhibit</div>
+  <div class="hint" id="hint" hidden>Drag to look around · scroll to zoom</div>
 
-  <nav class="index" id="index" aria-label="Exhibits">
+  <nav class="index" id="index" aria-label="Exhibits" hidden>
     <h2>In the scan <span id="ex-count"></span></h2>
   </nav>
 
@@ -231,7 +231,7 @@ button{font:inherit;color:inherit}
       <img class="welcome-mark mark-white" alt="">
       <p class="kicker">Straight from the epicenter of women's sports</p>
       <h2 id="wc-title">Step <em>Inside</em></h2>
-      <p>Walk the bar from anywhere. Tap a pink marker to get up close with the memorabilia on our walls and the women who made it legendary.</p>
+      <p>Walk the bar from anywhere: every wall, shelf and hanging jersey, scanned in 3D.</p>
       <div class="welcome-actions">
         <button class="btn-enter" id="btn-enter">Enter the bar</button>
         <small>Draft · real scan of the bar</small>
@@ -279,278 +279,7 @@ button{font:inherit;color:inherit}
 
 <!-- EXHIBIT TABLE: edit items here. position = [x, y, z] in meters; normal = direction the visitor faces the item from. Set "photo" to an image file published next to this page. -->
 <script type="application/json" id="exhibit-data">
-[
- {
-  "id": "wnba-ball",
-  "objectNo": "TSB-001",
-  "title": "WNBA Ball",
-  "type": "Signed WNBA basketball",
-  "sport": "Basketball",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "WNBA Ball",
-  "position": [
-   -14.744,
-   -2.418,
-   -3.254
-  ],
-  "normal": [
-   0.823,
-   0.482,
-   0.302
-  ],
-  "lift": 0.394,
-  "viewDistance": 1.62,
-  "photo": "thumbs/wnba-ball.jpg",
-  "icon": "basketball",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "stiles",
-  "objectNo": "TSB-002",
-  "title": "Stiles",
-  "type": "Bobblehead, #10",
-  "sport": "Basketball",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "Stiles",
-  "position": [
-   0.038,
-   0.202,
-   7.99
-  ],
-  "normal": [
-   -0.484,
-   0.482,
-   -0.73
-  ],
-  "lift": 0.763,
-  "viewDistance": 2.54,
-  "photo": "thumbs/stiles.jpg",
-  "icon": "basketball",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "power-media",
-  "objectNo": "TSB-003",
-  "title": "Power Media",
-  "type": "Portland Power inaugural season program",
-  "sport": "Basketball",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "Power Media",
-  "position": [
-   -13.726,
-   -0.9,
-   4.452
-  ],
-  "normal": [
-   0.79,
-   0.482,
-   -0.379
-  ],
-  "lift": 0.578,
-  "viewDistance": 2.28,
-  "photo": "thumbs/power-media.jpg",
-  "icon": "basketball",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "soccer-ball",
-  "objectNo": "TSB-004",
-  "title": "Soccer Ball",
-  "type": "U.S. soccer ball",
-  "sport": "Soccer",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "Soccer Ball",
-  "position": [
-   -6.461,
-   -0.709,
-   8.125
-  ],
-  "normal": [
-   0.154,
-   0.482,
-   -0.863
-  ],
-  "lift": 0.478,
-  "viewDistance": 2.04,
-  "photo": "thumbs/soccer-ball.jpg",
-  "icon": "soccer",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "chastain",
-  "objectNo": "TSB-005",
-  "title": "Chastain",
-  "type": "Cleat",
-  "sport": "Soccer",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "Chastain",
-  "position": [
-   -5.359,
-   -0.571,
-   8.125
-  ],
-  "normal": [
-   0.033,
-   0.482,
-   -0.876
-  ],
-  "lift": 0.289,
-  "viewDistance": 1.64,
-  "photo": "thumbs/chastain.jpg",
-  "icon": "soccer",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "spikes",
-  "objectNo": "TSB-006",
-  "title": "Spikes",
-  "type": "Signed Nike spikes",
-  "sport": "To confirm",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "Spikes",
-  "position": [
-   4.471,
-   -1.121,
-   -6.472
-  ],
-  "normal": [
-   -0.714,
-   0.482,
-   0.508
-  ],
-  "lift": 0.735,
-  "viewDistance": 2.98,
-  "photo": "thumbs/spikes.jpg",
-  "icon": "trophy",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "sports-bra",
-  "objectNo": "TSB-007",
-  "title": "Sports Bra",
-  "type": "Sports bra",
-  "sport": "To confirm",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "Sports Bra",
-  "position": [
-   -22.014,
-   0.057,
-   3.947
-  ],
-  "normal": [
-   0.857,
-   0.482,
-   -0.184
-  ],
-  "lift": 0.684,
-  "viewDistance": 2.87,
-  "photo": "thumbs/sports-bra.jpg",
-  "icon": "trophy",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "lpga-golf-ball",
-  "objectNo": "TSB-008",
-  "title": "LPGA Golf Ball",
-  "type": "Signed golf ball",
-  "sport": "Golf",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "LPGA Golf Ball",
-  "position": [
-   -10.376,
-   -1.263,
-   7.286
-  ],
-  "normal": [
-   0.531,
-   0.482,
-   -0.697
-  ],
-  "lift": 0.144,
-  "viewDistance": 0.35,
-  "photo": "thumbs/lpga-golf-ball.jpg",
-  "icon": "golf",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "golf-clubs",
-  "objectNo": "TSB-009",
-  "title": "Golf Clubs",
-  "type": "Golf bag and clubs",
-  "sport": "Golf",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "Golf Clubs",
-  "position": [
-   7.054,
-   2.966,
-   8.646
-  ],
-  "normal": [
-   -0.722,
-   0.482,
-   -0.497
-  ],
-  "lift": 1.115,
-  "viewDistance": 3.88,
-  "photo": "thumbs/golf-clubs.jpg",
-  "icon": "golf",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- },
- {
-  "id": "books",
-  "objectNo": "TSB-010",
-  "title": "Books",
-  "type": "Vintage instruction books",
-  "sport": "Multi-sport",
-  "capture": "Photogrammetry model",
-  "location": "Placed in the Blender draft",
-  "node": "Books",
-  "position": [
-   -5.144,
-   -0.874,
-   0.159
-  ],
-  "normal": [
-   0.447,
-   0.482,
-   0.753
-  ],
-  "lift": 0.2,
-  "viewDistance": 0.63,
-  "photo": "thumbs/books.jpg",
-  "icon": "trophy",
-  "story": [
-   "Label coming soon. Add the story behind this item and how it came to the bar."
-  ]
- }
-]
+[]
 </script>
 
 <script type="importmap">
@@ -639,8 +368,9 @@ const detailPhotos = new Map();
 /* ---------- the scan (Blender draft: interior + placed artifacts) ---------- */
 // Photogrammetry textures already hold the bar's light, so the scan is drawn unlit.
 // The room is single-sided: walls and ceiling facing away from the camera drop out (dollhouse cutaway).
-let brightness = 1.4;
+let brightness = 1.0;
 const scanMats = [];
+const ARTIFACT_NAMES = new Set(['Books','Chastain','Golf Clubs','LPGA Golf Ball','Power Media','Soccer Ball','Spikes','Sports Bra','Stiles','WNBA Ball']);
 function prepareScan(root){
   const byNode = new Map(exhibits.map(e => [e.node, e.id]));
   root.traverse(o => {
@@ -648,7 +378,8 @@ function prepareScan(root){
     let id = null; for (let p = o; p && !id; p = p.parent) id = byNode.get(p.name) || null;
     const isRoom = !id;
     const old = o.material;
-    const m = new THREE.MeshBasicMaterial({ map: old.map || null, side: isRoom ? THREE.FrontSide : THREE.DoubleSide });
+    let hanging = false; for (let p = o; p; p = p.parent) if (/^Hanging_/.test(p.name) || ARTIFACT_NAMES.has(p.name)) { hanging = true; break; }
+    const m = new THREE.MeshBasicMaterial({ map: old.map || null, side: (isRoom && !hanging) ? THREE.FrontSide : THREE.DoubleSide, alphaTest: old.alphaTest || 0 });
     m.color.setScalar(brightness); scanMats.push(m); o.material = m; old.dispose?.();
     if (id) o.traverse(c => c.userData.exhibitId = id);
   });
@@ -664,12 +395,12 @@ function frameScan(root){
 }
 function makeLoader(){ const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); return l; }
 $('bright').addEventListener('input', (e) => { brightness = +e.target.value; for (const m of scanMats) m.color.setScalar(brightness); });
-// The scan: the room and the placed artifacts, loaded as two GLB files.
+// The scan: the room (LiDAR + jersey scan), the storefront, and the placed artifacts, loaded as three GLB files.
 let scanRoot = null;
 {
-  const parts = ['models/interior.glb', 'models/artifacts.glb'], got = [0, 0], tot = [0, 0];
+  const parts = ['models/room.glb', 'models/exterior.glb', 'models/artifacts.glb'], got = parts.map(() => 0), tot = parts.map(() => 0);
   const group = new THREE.Group(); let done = 0, failed = false;
-  const showProgress = () => { const l = $('loading'); if (!l || failed) return; const a = got[0] + got[1], b = tot[0] + tot[1]; if (b) l.textContent = `Loading the scan… ${Math.round(a / b * 100)}%`; };
+  const showProgress = () => { const l = $('loading'); if (!l || failed) return; const a = got.reduce((x, y) => x + y, 0), b = tot.reduce((x, y) => x + y, 0); if (b) l.textContent = `Loading the scan… ${Math.round(a / b * 100)}%`; };
   parts.forEach((url, i) => makeLoader().load(url, (gltf) => {
     group.add(gltf.scene);
     if (++done === parts.length){ scanRoot = group; prepareScan(scanRoot); scene.add(scanRoot); frameScan(scanRoot); const l = $('loading'); if (l) l.remove(); }
