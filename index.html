@@ -111,6 +111,13 @@ button{font:inherit;color:inherit}
 .placard-scroll > *{flex:none}
 .photo{position:relative;display:block;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--surface-2);box-shadow:0 0 0 1px var(--line)}
 .photo img{display:block;width:100%;height:auto}
+.model{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 40%, #FFFFFF, #E4E2DE);box-shadow:0 0 0 1px var(--line)}
+.model canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.model canvas:active{cursor:grabbing}
+.model .zoom{position:absolute;right:10px;top:10px;border:0;background:var(--pitch);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 11px;cursor:pointer}
+.model .hint3d{position:absolute;left:12px;bottom:9px;font-size:12px;color:#5C5C5C;pointer-events:none}
+.lightbox .model{width:min(1100px,100%);height:calc(100% - 64px);aspect-ratio:auto}
+.lightbox .model .zoom{display:none}
 .photo .zoom{position:absolute;right:10px;top:10px;background:var(--pitch);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
 .facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px;border-block:1px solid var(--line);padding-block:12px}
 .facts dt{color:var(--eyebrow);font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding-top:2px}
@@ -213,6 +220,7 @@ button{font:inherit;color:inherit}
       <h2 id="pl-title"></h2>
     </div>
     <div class="placard-scroll">
+      <div class="model" id="pl-model" hidden><canvas id="pl-canvas" aria-label="3D model of this item. Drag to rotate, scroll or pinch to zoom."></canvas><span class="hint3d">Drag to rotate · scroll to zoom</span><button class="zoom" id="pl-expand">Enlarge</button></div>
       <button class="photo" id="pl-photo" aria-label="Enlarge detail photo"><img id="pl-img" alt=""><span class="zoom">Enlarge</span></button>
       <dl class="facts" id="pl-facts"></dl>
       <div class="story" id="pl-story"></div>
@@ -641,9 +649,9 @@ const detailPhotos = new Map();
 // The room is single-sided: walls and ceiling facing away from the camera drop out (dollhouse cutaway).
 let brightness = 1.0;
 const scanMats = [];
-const ARTIFACT_NAMES = new Set(['Books','Chastain','Golf Clubs','LPGA Golf Ball','Power Media','Soccer Ball','Spikes','Sports Bra','Stiles','WNBA Ball']);
+const ARTIFACT_NAMES = new Set(['Books','Chastain','Golf Clubs','LPGA Golf Ball','Power Media','Soccer Ball','Spikes','Sports Bra','Stiles','WNBA Ball'].flatMap(n => [n, n.replace(/\s/g, '_')]));
 function prepareScan(root){
-  const byNode = new Map(exhibits.map(e => [e.node, e.id]));
+  const byNode = new Map(exhibits.flatMap(e => [[e.node, e.id], [THREE.PropertyBinding.sanitizeNodeName(e.node), e.id]]));
   root.traverse(o => {
     if (!o.isMesh) return;
     let id = null; for (let p = o; p && !id; p = p.parent) id = byNode.get(p.name) || null;
@@ -788,6 +796,7 @@ function openExhibit(id){
   const src = ex.photo || detailPhotos.get(ex.id) || '';
   $('pl-img').src = src; $('pl-img').alt = `${ex.type}: ${ex.title}`;
   $('pl-photo').hidden = !src;
+  if (showModel(ex)) $('pl-photo').hidden = true;
   const facts = $('pl-facts'); facts.innerHTML = '';
   for (const [k, v] of [['Sport', ex.sport], ['In the bar', ex.location], ['Capture', ex.capture]]){
     const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; facts.append(dt, dd);
@@ -815,6 +824,46 @@ $('pl-prev').addEventListener('click', () => step(-1));
 $('pl-next').addEventListener('click', () => step(1));
 $('btn-reset').addEventListener('click', closeExhibit);
 
+/* ---------- placard 3D model ---------- */
+// A small second view that shows the open exhibit's own scan, shared with the room (no extra download).
+const pv = { wrap: $('pl-model'), home: null, obj: null };
+pv.home = pv.wrap.nextElementSibling;
+pv.renderer = new THREE.WebGLRenderer({ canvas: $('pl-canvas'), antialias: true, alpha: true });
+pv.renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); pv.renderer.outputColorSpace = THREE.SRGBColorSpace;
+pv.scene = new THREE.Scene();
+pv.camera = new THREE.PerspectiveCamera(35, 4 / 3, 0.005, 50);
+pv.controls = new OrbitControls(pv.camera, $('pl-canvas'));
+pv.controls.enableDamping = true; pv.controls.enablePan = false;
+pv.controls.autoRotate = !reduceMotion; pv.controls.autoRotateSpeed = 1.5;
+pv.controls.addEventListener('start', () => { pv.controls.autoRotate = false; });
+function sizePV(){
+  const w = pv.wrap.clientWidth, h = pv.wrap.clientHeight; if (!w || !h) return;
+  pv.renderer.setSize(w, h, false); pv.camera.aspect = w / h; pv.camera.updateProjectionMatrix();
+}
+new ResizeObserver(sizePV).observe(pv.wrap);
+function showModel(ex){
+  if (pv.obj){ pv.scene.remove(pv.obj); pv.obj = null; }
+  const want = THREE.PropertyBinding.sanitizeNodeName(ex.node); let node = null; if (scanRoot) scanRoot.traverse(o => { if (!node && (o.name === ex.node || o.name === want)) node = o; });
+  if (!node){ pv.wrap.hidden = true; return false; }
+  node.updateWorldMatrix(true, true);
+  const g = new THREE.Group();
+  node.traverse(o => { if (o.isMesh){ const m = new THREE.Mesh(o.geometry, o.material); m.matrixAutoUpdate = false; m.matrix.copy(o.matrixWorld); g.add(m); } });
+  const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+  const holder = new THREE.Group(); g.position.copy(c).negate(); holder.add(g); pv.scene.add(holder); pv.obj = holder;
+  const dir = new THREE.Vector3(...ex.normal); dir.y = Math.max(dir.y, 0.25); dir.normalize();
+  const dist = r / Math.sin(THREE.MathUtils.degToRad(pv.camera.fov / 2)) * 0.8;
+  pv.camera.position.copy(dir.multiplyScalar(dist)); pv.controls.target.set(0, 0, 0);
+  pv.controls.minDistance = r * 0.35; pv.controls.maxDistance = dist * 3;
+  pv.controls.autoRotate = !reduceMotion; pv.controls.update();
+  pv.wrap.hidden = false; sizePV(); return true;
+}
+$('pl-expand').addEventListener('click', () => {
+  if (!current) return;
+  $('lb-img').hidden = true; lightbox.insertBefore(pv.wrap, $('lb-cap'));
+  { const cap = $('lb-cap'); cap.textContent = ''; const b = document.createElement('b'); b.textContent = current.title; cap.append(b, `${current.objectNo} · ${current.type} · drag to rotate, scroll to zoom`); }
+  lightbox.hidden = false; requestAnimationFrame(sizePV); $('lb-close').focus();
+});
+
 /* ---------- lightbox ---------- */
 const lightbox = $('lightbox');
 $('pl-photo').addEventListener('click', () => {
@@ -823,7 +872,7 @@ $('pl-photo').addEventListener('click', () => {
   { const cap = $('lb-cap'); cap.textContent = ''; const b = document.createElement('b'); b.textContent = current.title; cap.append(b, `${current.objectNo} · ${current.type}`); }
   lightbox.hidden = false; $('lb-close').focus();
 });
-const closeLightbox = () => { lightbox.hidden = true; $('pl-photo').focus(); };
+const closeLightbox = () => { lightbox.hidden = true; $('lb-img').hidden = false; if (pv.wrap.parentElement !== pv.home.parentElement){ pv.home.parentElement.insertBefore(pv.wrap, pv.home); requestAnimationFrame(sizePV); } (pv.wrap.hidden ? $('pl-photo') : $('pl-expand')).focus(); };
 $('lb-close').addEventListener('click', closeLightbox);
 lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 addEventListener('keydown', (e) => {
@@ -965,6 +1014,7 @@ function loop(now){
   }
   controls.update();
   renderer.render(scene, camera);
+  if (pv.obj && !pv.wrap.hidden && (!placard.hidden || !lightbox.hidden)){ pv.controls.update(); pv.renderer.render(pv.scene, pv.camera); }
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
