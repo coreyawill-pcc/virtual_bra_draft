@@ -196,9 +196,9 @@ button{font:inherit;color:inherit}
 <main class="stage" id="stage">
   <canvas id="scene" aria-label="3D model of the bar. Drag to look around; use the exhibit list to visit each item."></canvas>
   <div class="loading" id="loading">Loading the scan…</div>
-  <div class="hint" id="hint" hidden>Drag to look around · scroll to zoom</div>
+  <div class="hint" id="hint" hidden>Drag to look around · tap a <b>pink marker</b> to open an exhibit</div>
 
-  <nav class="index" id="index" aria-label="Exhibits" hidden>
+  <nav class="index" id="index" aria-label="Exhibits">
     <h2>In the scan <span id="ex-count"></span></h2>
   </nav>
 
@@ -231,7 +231,7 @@ button{font:inherit;color:inherit}
       <img class="welcome-mark mark-white" alt="">
       <p class="kicker">Straight from the epicenter of women's sports</p>
       <h2 id="wc-title">Step <em>Inside</em></h2>
-      <p>Walk the bar from anywhere: every wall, shelf and hanging jersey, scanned in 3D.</p>
+      <p>Walk the bar from anywhere. Tap a pink marker to get up close with the memorabilia on our walls and the women who made it legendary.</p>
       <div class="welcome-actions">
         <button class="btn-enter" id="btn-enter">Enter the bar</button>
         <small>Draft · real scan of the bar</small>
@@ -279,7 +279,278 @@ button{font:inherit;color:inherit}
 
 <!-- EXHIBIT TABLE: edit items here. position = [x, y, z] in meters; normal = direction the visitor faces the item from. Set "photo" to an image file published next to this page. -->
 <script type="application/json" id="exhibit-data">
-[]
+[
+ {
+  "id": "wnba-ball",
+  "objectNo": "TSB-001",
+  "title": "WNBA Ball",
+  "type": "Signed WNBA basketball",
+  "sport": "Basketball",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "WNBA Ball",
+  "position": [
+   0.689,
+   0.869,
+   -3.715
+  ],
+  "normal": [
+   -0.026,
+   0.482,
+   0.876
+  ],
+  "lift": 0.22,
+  "viewDistance": 0.65,
+  "photo": "thumbs/wnba-ball.jpg",
+  "icon": "basketball",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "stiles",
+  "objectNo": "TSB-002",
+  "title": "Stiles",
+  "type": "Bobblehead, #10",
+  "sport": "Basketball",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "Stiles",
+  "position": [
+   -2.871,
+   0.615,
+   2.891
+  ],
+  "normal": [
+   0.609,
+   0.482,
+   -0.63
+  ],
+  "lift": 0.201,
+  "viewDistance": 0.35,
+  "photo": "thumbs/stiles.jpg",
+  "icon": "basketball",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "power-media",
+  "objectNo": "TSB-003",
+  "title": "Power Media",
+  "type": "Portland Power inaugural season program",
+  "sport": "Basketball",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "Power Media",
+  "position": [
+   -2.329,
+   1.036,
+   -2.778
+  ],
+  "normal": [
+   0.715,
+   0.482,
+   0.507
+  ],
+  "lift": 0.234,
+  "viewDistance": 0.62,
+  "photo": "thumbs/power-media.jpg",
+  "icon": "basketball",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "soccer-ball",
+  "objectNo": "TSB-004",
+  "title": "Soccer Ball",
+  "type": "U.S. soccer ball",
+  "sport": "Soccer",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "Soccer Ball",
+  "position": [
+   -3.2,
+   0.711,
+   0.075
+  ],
+  "normal": [
+   0.859,
+   0.482,
+   -0.175
+  ],
+  "lift": 0.211,
+  "viewDistance": 0.51,
+  "photo": "thumbs/soccer-ball.jpg",
+  "icon": "soccer",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "chastain",
+  "objectNo": "TSB-005",
+  "title": "Chastain",
+  "type": "Cleat",
+  "sport": "Soccer",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "Chastain",
+  "position": [
+   -3.241,
+   0.741,
+   0.277
+  ],
+  "normal": [
+   0.849,
+   0.482,
+   -0.216
+  ],
+  "lift": 0.232,
+  "viewDistance": 0.75,
+  "photo": "thumbs/chastain.jpg",
+  "icon": "soccer",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "spikes",
+  "objectNo": "TSB-006",
+  "title": "Spikes",
+  "type": "Signed Nike spikes",
+  "sport": "To confirm",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "Spikes",
+  "position": [
+   3.098,
+   0.47,
+   3.31
+  ],
+  "normal": [
+   -0.463,
+   0.482,
+   -0.744
+  ],
+  "lift": 0.268,
+  "viewDistance": 0.78,
+  "photo": "thumbs/spikes.jpg",
+  "icon": "trophy",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "sports-bra",
+  "objectNo": "TSB-007",
+  "title": "Sports Bra",
+  "type": "Sports bra",
+  "sport": "To confirm",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "Sports Bra",
+  "position": [
+   -2.41,
+   2.1,
+   -5.333
+  ],
+  "normal": [
+   0.477,
+   0.482,
+   0.735
+  ],
+  "lift": 0.251,
+  "viewDistance": 0.72,
+  "photo": "thumbs/sports-bra.jpg",
+  "icon": "trophy",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "lpga-golf-ball",
+  "objectNo": "TSB-008",
+  "title": "LPGA Golf Ball",
+  "type": "Signed golf ball",
+  "sport": "Golf",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "LPGA Golf Ball",
+  "position": [
+   -3.215,
+   0.731,
+   -1.312
+  ],
+  "normal": [
+   0.865,
+   0.482,
+   0.139
+  ],
+  "lift": 0.141,
+  "viewDistance": 0.35,
+  "photo": "thumbs/lpga-golf-ball.jpg",
+  "icon": "golf",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "golf-clubs",
+  "objectNo": "TSB-009",
+  "title": "Golf Clubs",
+  "type": "Golf bag and clubs",
+  "sport": "Golf",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "Golf Clubs",
+  "position": [
+   -3.1,
+   1.5,
+   5.35
+  ],
+  "normal": [
+   0.457,
+   0.482,
+   -0.748
+  ],
+  "lift": 0.67,
+  "viewDistance": 2.23,
+  "photo": "thumbs/golf-clubs.jpg",
+  "icon": "golf",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ },
+ {
+  "id": "books",
+  "objectNo": "TSB-010",
+  "title": "Books",
+  "type": "Vintage instruction books",
+  "sport": "Multi-sport",
+  "capture": "Photogrammetry model",
+  "location": "On display at The Sports Bra",
+  "node": "Books",
+  "position": [
+   -3.43,
+   0.862,
+   -2.82
+  ],
+  "normal": [
+   0.775,
+   0.482,
+   0.408
+  ],
+  "lift": 0.192,
+  "viewDistance": 0.63,
+  "photo": "thumbs/books.jpg",
+  "icon": "trophy",
+  "story": [
+   "Label coming soon. Add the story behind this item and how it came to the Bra."
+  ]
+ }
+]
 </script>
 
 <script type="importmap">
