@@ -340,14 +340,14 @@ button{font:inherit;color:inherit}
   "type": "Bobblehead",
   "node": "Stiles",
   "position": [
-   -2.871,
-   0.615,
-   2.891
+   3.07,
+   0.97,
+   2.3
   ],
   "normal": [
-   0.609,
+   -0.876,
    0.482,
-   -0.63
+   0.0
   ],
   "lift": 0.201,
   "viewDistance": 0.35,
@@ -439,14 +439,14 @@ button{font:inherit;color:inherit}
   "type": "Media Guide",
   "node": "Power Media",
   "position": [
-   -2.329,
-   1.036,
-   -2.778
+   -3.33,
+   0.815,
+   -2.36
   ],
   "normal": [
-   0.715,
+   0.876,
    0.482,
-   0.507
+   0.0
   ],
   "lift": 0.234,
   "viewDistance": 0.62,
@@ -630,7 +630,8 @@ function prepareScan(root){
     const old = o.material;
     let hanging = false; for (let p = o; p; p = p.parent) if (/^Hanging_/.test(p.name) || ARTIFACT_NAMES.has(p.name)) { hanging = true; break; }
     const m = new THREE.MeshBasicMaterial({ map: old.map || null, side: (isRoom && !hanging) ? THREE.FrontSide : THREE.DoubleSide, alphaTest: old.alphaTest || 0 });
-    m.color.setScalar(brightness); scanMats.push(m); o.material = m; old.dispose?.();
+    m.userData.base = old.map ? new THREE.Color(1,1,1) : (old.color ? old.color.clone() : new THREE.Color(1,1,1));
+    m.color.copy(m.userData.base).multiplyScalar(brightness); scanMats.push(m); o.material = m; old.dispose?.();
     if (id) o.traverse(c => c.userData.exhibitId = id);
   });
 }
@@ -644,7 +645,7 @@ function frameScan(root){
   camera.position.copy(OVERVIEW.pos); controls.target.copy(OVERVIEW.look);
 }
 function makeLoader(){ const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); return l; }
-$('bright').addEventListener('input', (e) => { brightness = +e.target.value; for (const m of scanMats) m.color.setScalar(brightness); });
+$('bright').addEventListener('input', (e) => { brightness = +e.target.value; for (const m of scanMats) m.color.copy(m.userData.base).multiplyScalar(brightness); });
 // The scan: the room (LiDAR + jersey scan), the storefront, and the placed artifacts, loaded as three GLB files.
 let scanRoot = null;
 {
