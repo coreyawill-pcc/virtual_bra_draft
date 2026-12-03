@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Virtual Sports Bra · Blender draft</title>
+<title>Virtual Sports Bra</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,7 +125,6 @@ button{font:inherit;color:inherit}
 .story{font-size:16px;line-height:1.6;max-width:62ch}
 .story p{margin:0 0 .8em}
 .story p:first-child::first-line{font-weight:700}
-.draft{margin:0;font-size:12px;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line);border-radius:8px;padding:8px 10px}
 .placard-nav{flex:none;display:flex;gap:8px;padding:12px 22px;padding-right:max(22px, env(safe-area-inset-right, 0px));border-top:1px solid var(--line)}
 .placard-nav button{flex:1;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px;cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .placard-nav button:hover{border-color:var(--equity)}
@@ -184,7 +183,7 @@ button{font:inherit;color:inherit}
 <header class="topbar">
   <div class="brand">
     <h1><img class="logo-white" alt="The Sports Bra®"><span class="sub">Virtual Museum</span></h1>
-    <span class="pill">Draft</span>
+    <span class="pill" hidden></span>
   </div>
   <div class="tools" role="toolbar" aria-label="Viewer tools">
     <button class="tool" id="btn-reset" title="Back to the overview">
@@ -223,7 +222,6 @@ button{font:inherit;color:inherit}
       <div class="model" id="pl-model" hidden><canvas id="pl-canvas" aria-label="3D model of this item. Drag to rotate, scroll or pinch to zoom."></canvas><span class="hint3d">Drag to rotate · scroll to zoom</span><button class="zoom" id="pl-expand">Enlarge</button></div>
       <button class="photo" id="pl-photo" aria-label="Enlarge detail photo"><img id="pl-img" alt=""><span class="zoom">Enlarge</span></button>
       <div class="story" id="pl-story"></div>
-      <p class="draft">Draft label. Confirm the details and how the bar got this item with Sports Bra staff before publishing.</p>
     </div>
     <div class="placard-nav">
       <button id="pl-prev">← Prev</button>
@@ -241,7 +239,7 @@ button{font:inherit;color:inherit}
       <p>Walk the bar from anywhere. Tap a pink marker to get up close with the memorabilia on our walls and the women who made it legendary.</p>
       <div class="welcome-actions">
         <button class="btn-enter" id="btn-enter">Enter the bar</button>
-        <small>Draft · real scan of the bar</small>
+        <small>A real scan of the bar</small>
       </div>
       <div class="quote">The only competition is the status quo.™</div>
     </div>
@@ -1056,7 +1054,7 @@ $('file-scan').addEventListener('change', async (e) => {
       scanRoot.traverse(o => { if (o.isMesh){ const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
       prepareScan(scanRoot); scene.add(scanRoot); frameScan(scanRoot);
       if (current) closeExhibit(); else flyTo(OVERVIEW.pos, OVERVIEW.look);
-      document.querySelector('.pill').textContent = `${file.name} · ${(tris/1000).toFixed(0)}k triangles`;
+      { const pill = document.querySelector('.pill'); pill.textContent = `${file.name} · ${(tris/1000).toFixed(0)}k triangles`; pill.hidden = false; }
       toast(`Loaded ${file.name}. Turn on “Place markers” to line the exhibits up with your scan.`);
     }, (err) => toast(`Couldn't read ${file.name}. Export it from Blender as a .glb and try again.`));
   } catch (err) { toast(`Couldn't read ${file.name}.`); }

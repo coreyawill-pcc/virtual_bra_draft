@@ -19,4 +19,3 @@ Built for GEO 254 Drone Modeling II by Corey Williams.
 
 To update the scan, export new GLBs from Blender and replace the files in `models/`. Objects whose names start with `Hanging_` are drawn double-sided.
 
-Exhibit labels are drafts; confirm details with Sports Bra staff before sharing widely.
