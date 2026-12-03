@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
 .ex-btn:hover{background:var(--surface-2)}
 .ex-btn[aria-current="true"]{background:var(--active-bg)}
 .ex-btn[aria-current="true"]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--equity)}
-.ex-btn .ic{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--equity);display:grid;place-items:center}
+.ex-btn .ic{width:30px;height:30px;border-radius:50%;background:var(--equity);display:grid;place-items:center}
 .ex-btn .ic img{width:30px;height:30px}
 .ex-btn .t{font-weight:800;font-size:14px;line-height:1.2}
 .ex-btn .s{font-size:12px;color:var(--muted)}
@@ -965,8 +965,8 @@ $('ex-count').textContent = String(exhibits.length);
 for (const ex of exhibits){
   const b = document.createElement('button');
   b.className = 'ex-btn'; b.dataset.id = ex.id;
-  b.innerHTML = `<span class="ic"><img alt="" src="${iconDataURL(iconFor(ex))}"></span><span class="t"></span><span class="s"></span>`;
-  b.querySelector('.t').textContent = ex.title; b.querySelector('.s').textContent = ex.type;
+  b.innerHTML = `<span class="ic"><img alt="" src="${iconDataURL(iconFor(ex))}"></span><span class="t"></span>`;
+  b.querySelector('.t').textContent = ex.title;
   b.addEventListener('click', () => openExhibit(ex.id));
   index.appendChild(b);
 }
