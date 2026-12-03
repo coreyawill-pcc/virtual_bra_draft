@@ -350,7 +350,7 @@ button{font:inherit;color:inherit}
    0.0
   ],
   "lift": 0.201,
-  "viewDistance": 0.35,
+  "viewDistance": 0.9,
   "photo": "thumbs/stiles.jpg",
   "icon": "basketball",
   "story": [
@@ -528,6 +528,99 @@ button{font:inherit;color:inherit}
   "story": [
    "The 2019 game was played on July 27 at the Mandalay Bay Events Center, the first All-Star Game hosted by the Aces. Captains Elena Delle Donne and A'ja Wilson picked their teams in the league's first televised All-Star draft. Wilson was hurt and couldn't play, so rookie Napheesa Collier took her spot. Team Wilson won 129–126, and the undrafted guard Erica Wheeler was named MVP. Signers include Delle Donne, Wilson, Collier, Chelsea Gray, Alyssa Thomas, and Kia Nurse."
   ]
+ },
+ {
+  "id": "bar-top",
+  "objectNo": "TSB-011",
+  "title": "The March Madness Bar Top",
+  "type": "Reclaimed NCAA court",
+  "position": [
+   1.362,
+   -0.411,
+   1.917
+  ],
+  "normal": [
+   -0.69,
+   0.72,
+   -0.01
+  ],
+  "lift": 0.15,
+  "viewDistance": 1.9,
+  "photo": "thumbs/bar-top.jpg",
+  "icon": "basketball",
+  "story": [
+   "This bar top used to be a March Madness court.",
+   "When Portland hosted Sweet 16 and Elite Eight games in the 2024 NCAA women's tournament at Moda Center, the court's 3-point lines didn't match: one end was about 9 inches short at the top of the arc, and the mistake went unnoticed through four games. The Sports Bra took the floor and made it the bar, turning one of the tournament's blunders into a reminder that the women's game can't be an afterthought."
+  ]
+ },
+ {
+  "id": "hoop",
+  "objectNo": "TSB-012",
+  "title": "The Hoop",
+  "type": "Basketball hoop",
+  "position": [
+   -1.274,
+   1.571,
+   -5.62
+  ],
+  "normal": [
+   0.0,
+   0.33,
+   0.94
+  ],
+  "lift": 0.15,
+  "viewDistance": 2.6,
+  "photo": "thumbs/hoop.jpg",
+  "icon": "net",
+  "story": [
+   "A Spalding backboard and rim mounted on the wood-paneled back wall of the bar."
+  ]
+ },
+ {
+  "id": "torrent-jersey",
+  "objectNo": "TSB-013",
+  "title": "Seattle Torrent Jersey",
+  "type": "PWHL jersey",
+  "position": [
+   1.124,
+   2.242,
+   -2.92
+  ],
+  "normal": [
+   -0.37,
+   0.2,
+   0.9
+  ],
+  "lift": 0.15,
+  "viewDistance": 2.4,
+  "photo": "thumbs/torrent.jpg",
+  "icon": "hockey",
+  "story": [
+   "A Seattle Torrent jersey hangs with the jerseys over the bar. The Torrent play in the Professional Women's Hockey League (PWHL)."
+  ]
+ },
+ {
+  "id": "autograph-wall",
+  "objectNo": "TSB-014",
+  "title": "Autograph Wall",
+  "type": "Signed mural",
+  "position": [
+   -3.418,
+   0.195,
+   3.84
+  ],
+  "normal": [
+   0.96,
+   0.29,
+   0.0
+  ],
+  "lift": 0.15,
+  "viewDistance": 3.2,
+  "photo": "thumbs/autograph-wall.jpg",
+  "icon": "pen",
+  "story": [
+   "A mural of a soccer player in mid-kick, covered in signatures."
+  ]
  }
 ]
 </script>
@@ -622,7 +715,7 @@ let brightness = 1.0;
 const scanMats = [];
 const ARTIFACT_NAMES = new Set(['Books','Chastain','Golf Clubs','LPGA Golf Ball','Power Media','Soccer Ball','Spikes','Sports Bra','Stiles','WNBA Ball'].flatMap(n => [n, n.replace(/\s/g, '_')]));
 function prepareScan(root){
-  const byNode = new Map(exhibits.flatMap(e => [[e.node, e.id], [THREE.PropertyBinding.sanitizeNodeName(e.node), e.id]]));
+  const byNode = new Map(exhibits.filter(e => e.node).flatMap(e => [[e.node, e.id], [THREE.PropertyBinding.sanitizeNodeName(e.node), e.id]]));
   root.traverse(o => {
     if (!o.isMesh) return;
     let id = null; for (let p = o; p && !id; p = p.parent) id = byNode.get(p.name) || null;
@@ -925,6 +1018,7 @@ function sizePV(){
 new ResizeObserver(sizePV).observe(pv.wrap);
 function showModel(ex){
   if (pv.obj){ pv.scene.remove(pv.obj); pv.obj = null; }
+  if (!ex.node){ pv.wrap.hidden = true; return false; }
   const want = THREE.PropertyBinding.sanitizeNodeName(ex.node); let node = null; if (scanRoot) scanRoot.traverse(o => { if (!node && (o.name === ex.node || o.name === want)) node = o; });
   if (!node){ pv.wrap.hidden = true; return false; }
   node.updateWorldMatrix(true, true);
